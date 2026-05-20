@@ -1,0 +1,57 @@
+{
+  "before": {
+    "rows": 12624,
+    "users": 42,
+    "missing_balance_pct": 48.4,
+    "duplicates": 0,
+    "amount_mean_XAF": 4139.0,
+    "amount_median_XAF": 350.0,
+    "amount_std_XAF": 18723.0,
+    "amount_min": 0.0,
+    "amount_max": 500000.0,
+    "amount_skewness": 12.881
+  },
+  "after": {
+    "rows": 12079,
+    "users": 42,
+    "missing_key_cols": 0,
+    "duplicates": 0,
+    "amount_mean_XAF": 3676.0,
+    "amount_median_XAF": 499.0,
+    "amount_std_XAF": 11551.0,
+    "amount_min": 1.0,
+    "amount_max": 90922.23999999725,
+    "amount_skewness": 5.585,
+    "log_amount_skewness": 0.114,
+    "monthly_records": 480,
+    "modeling_records": 397,
+    "features": 43
+  },
+  "outlier_IQR_bounds": {
+    "Q1": 100.0,
+    "Q3": 1925.0,
+    "IQR": 1825.0,
+    "lower_fence": 0.0,
+    "upper_fence": 4662.5
+  },
+  "missingness_types": {
+    "New_balance": "MAR \u2014 OrangeMoney messages often omit balance; depends on operator",
+    "Hour": "MCAR \u2014 rare time parse failures, random",
+    "Amount": "None \u2014 100% extracted via improved regex",
+    "Currency": "None \u2014 filled from balance or defaulted to XAF"
+  },
+  "tx_type_distribution": {
+    "transaction": 3375,
+    "autre": 1996,
+    "transfert": 1885,
+    "retrait": 1669,
+    "paiement": 1371,
+    "rechargement": 958,
+    "airtime": 478,
+    "depot": 347
+  },
+  "operator_distribution": {
+    "MobileMoney": 7309,
+    "OrangeMoney": 5315
+  }
+}

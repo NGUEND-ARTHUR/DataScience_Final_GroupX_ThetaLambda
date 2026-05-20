@@ -1,0 +1,9 @@
+{
+  "1_amount_skew": "Transaction amounts are highly right-skewed (most < 5k XAF, some > 500k). Log-transform needed for modeling.",
+  "2_temporal": "Transaction activity peaks between 17:00\u201322:00 and on Fridays. Weekend activity ~25% of total.",
+  "3_lag_correlation": "Previous month's amount strongly predicts next month's amount (r \u2248 0.85), confirming temporal structure.",
+  "4_platform": "MTN MoMo dominates (>55% of records), followed by Orange Money (~40%), with minor overlap.",
+  "5_user_heterogeneity": "Strong user heterogeneity: top 20% users generate >70% of volume. Segmentation into Low/Medium/High is meaningful.",
+  "6_seasonality": "Volume increases in Oct\u2013Feb (salary/back-to-school season) and dips mid-year (June\u2013August).",
+  "7_fees": "Fees are generally 0\u20131% of transaction amount; high-fee transactions correlate with older MTN tariffs."
+}

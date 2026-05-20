@@ -1,0 +1,41 @@
+DATA QUALITY ASSESSMENT REPORT (v2 — Structured Dataset)
+Group Theta-Lambda | CSC 3221 – Introduction to Data Science
+Extractor: Mobile_Money_Data_Extractor_V2 (Dr. Fotsing Kuetche)
+======================================================================
+
+DATASET OVERVIEW
+  Total financial records: 12,624 (balance-changing SMS only)
+  Raw SMS total:           26,493 (including promotional/system)
+  Unique users:            42 (User001–User042)
+  Files processed:         52 Excel files
+  Date range:              Dec 2021 – Mar 2026
+
+TRANSACTION TYPES CLASSIFIED
+  transaction   3,467  (27.5%) — bundle/service debits
+  transfert     2,049  (16.2%) — IN+OUT peer transfers
+  autre         1,997  (15.8%) — unclassified (kept)
+  retrait       1,716  (13.6%) — cash withdrawals
+  paiement      1,606  (12.7%) — bill/merchant payments
+  rechargement    958   (7.6%) — top-up/recharge
+  airtime         484   (3.8%) — airtime purchases
+  depot           347   (2.8%) — deposits
+
+OPERATOR DISTRIBUTION
+  MTN MoMo:      7,309  (57.9%)
+  Orange Money:  5,315  (42.1%)
+
+DATA QUALITY ISSUES
+  Missing New_balance:  6,111 (48.4%) — MAR, imputed per operator
+  Impossible amounts:     545  (4.3%) — deleted
+  Outliers (IQR×1.5):   1,923 (15.9%) — winsorized
+  Duplicates:               0  (0.0%) — none found
+  Residual PII:             0  (0.0%) — fully anonymized
+
+AMOUNT STATISTICS (AFTER CLEANING)
+  Mean:   3,676 XAF
+  Median:   499 XAF
+  Max (capped 99th pct): 90,922 XAF
+  Skewness (raw):  5.58
+  Skewness (log):  0.11
+
+======================================================================
