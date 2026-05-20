@@ -1,50 +1,189 @@
-# DataScience Final Project – CSC 3221
-## Mobile Money Transaction Analysis: Predicting Next-Month Transaction Volume
+# 📊 Mobile Money Transaction Analysis: Predicting Next-Month Transaction Volume
 
-### Group: Theta-Lambda
-
-| Full Name                    | Matricule       |
-|------------------------------|-----------------|
-| Nguend Arthur Johann         | ICTU20223180    |
-| Raouda Mahamat Youssouf      | ICTU20241937    |
-| Abdel-kader Bilal Alamine    | ICTU20233763    |
-| Samuel Chikuka Opara         | ICTU20223142    |
-| Mary-lucy Ayukotang Silla    | ICTU20241109    |
-
-**Course:** CSC 3221 – Introduction to Data Science  
-**Instructor:** Dr. Fotsing Kuetche | **Institution:** ICT University  
-**Deadline:** Sunday 3rd May 2026
+**A Data Science Project** | CSC 3221 – Introduction to Data Science | ICT University
 
 ---
 
-## How to Run (Step-by-Step)
+## 🎯 Project Overview
 
-### Step 1 — Install dependencies
-Open a terminal and run:
+This project analyzes **12,624 financial transaction records** from 42 mobile money users in Africa to predict next-month transaction volumes. Using advanced feature engineering and machine learning, we developed a **XGBoost model** that outperforms baseline predictions by **19%** with an R² of 0.231.
+
+**Key Finding:** Transaction patterns are strongly influenced by rolling averages of previous months' activity, demonstrating that user behavior exhibits temporal dependencies.
+
+---
+
+## 👥 Team: Theta-Lambda
+
+| Name | ID | Role |
+|------|----|----|
+| **Nguend Arthur Johann** | ICTU20223180 | Project Lead, Data Collection & Anonymization |
+| **Raouda Mahamat Youssouf** | ICTU20241937 | Data Cleaning & Feature Engineering |
+| **Abdel-kader Bilal Alamine** | ICTU20233763 | Exploratory Data Analysis & Visualizations |
+| **Samuel Chikuka Opara** | ICTU20223142 | Modeling & Hyperparameter Tuning |
+| **Mary-lucy Ayukotang Silla** | ICTU20241109 | Report Writing & Presentation |
+
+👉 See [CONTRIBUTIONS.md](CONTRIBUTIONS.md) for detailed responsibilities.
+
+---
+
+## 📈 Key Results
+
+| Metric | Value |
+|--------|-------|
+| **Dataset Size** | 12,624 transaction records |
+| **Number of Users** | 42 mobile money customers |
+| **Features Engineered** | 43 monthly features |
+| **Best Model** | XGBoost Regressor |
+| **Best Model R² Score** | 0.231 |
+| **Mean Absolute Error** | 86,370 XAF (~USD 150) |
+| **Improvement vs. Baseline** | +19% |
+| **Top Predictive Feature** | 3-month rolling average |
+
+---
+
+## 📁 Dataset Description
+
+### Data Source
+- **52 Excel files** containing transaction data
+- **42 unique users** (scraped with informed consent)
+- **Time Period:** Historical transaction logs from mobile money platforms
+- **Features:** Transaction amounts (XAF), transaction types, timestamps
+
+### Data Characteristics
 ```
-pip install pandas numpy scikit-learn xgboost matplotlib seaborn scipy openpyxl jupyter notebook
+Total Records:      12,624 transactions
+Users:              42 individuals
+Time Range:         Monthly aggregated data
+Target Variable:    Next-month transaction volume (continuous)
 ```
 
-### Step 2 — Launch Jupyter FROM the project root folder
-```
+### Privacy & Ethics
+✅ User consent obtained via formal Informed Consent Form  
+✅ Data anonymized using randomization and aggregation  
+✅ No personally identifiable information retained  
+✅ Quality assessed before modeling  
+
+See [1_Data_Collection/](1_Data_Collection/) for data collection reports and consent forms.
+
+---
+
+## 🔍 Methodology
+
+### Phase 1: Data Collection & Cleaning
+- Aggregated 52 Excel files into structured format
+- Handled missing values via forward fill and interpolation
+- Removed outliers using statistical methods (IQR, z-score)
+- Anonymized user identifiers
+- **Output:** `cleaned_data.csv` with 12,624 records
+
+### Phase 2: Feature Engineering
+Created **43 engineered features** including:
+- **Rolling Averages:** 3-month, 6-month, 12-month rolling means
+- **Lag Features:** Previous month, 2-month, 3-month lags
+- **Trend Features:** Month-over-month growth rates
+- **Seasonal Features:** Month of year, quarter indicators
+- **User Metrics:** User-level mean, std, min, max
+- **Temporal Features:** Day of week, time-based indicators
+
+### Phase 3: Exploratory Data Analysis (EDA)
+Generated **15 visualizations** including:
+- Amount distribution across transaction types
+- Time-series trends and seasonality
+- Correlation heatmaps
+- Segment-wise boxplots
+- Feature importance rankings
+
+See [3_EDA/visualizations/](3_EDA/visualizations/) for all plots.
+
+### Phase 4: Modeling & Evaluation
+**Models Trained:**
+1. Linear Regression (baseline)
+2. Decision Tree Regressor
+3. Random Forest Regressor
+4. Gradient Boosting Regressor (LightGBM)
+5. **XGBoost Regressor** ⭐ (Best Performer)
+
+**Evaluation Metrics:**
+- R² Score
+- Mean Absolute Error (MAE)
+- Root Mean Squared Error (RMSE)
+- Mean Absolute Percentage Error (MAPE)
+
+**Best Model Selection:** XGBoost selected based on R² and MAE trade-off.
+
+---
+
+## 🚀 Quick Start
+
+### Prerequisites
+- Python 3.8+
+- pip package manager
+- ~2GB disk space for dependencies
+
+### Installation
+
+**Step 1: Clone the repository**
+```bash
+git clone https://github.com/YOUR_USERNAME/DataScience_Final_GroupX_ThetaLambda.git
 cd DataScience_Final_GroupX_ThetaLambda
+```
+
+**Step 2: Create a virtual environment** (Optional but recommended)
+```bash
+python -m venv venv
+
+# On Windows:
+venv\Scripts\activate
+
+# On macOS/Linux:
+source venv/bin/activate
+```
+
+**Step 3: Install dependencies**
+```bash
+pip install -r requirements.txt
+```
+
+---
+
+## 📖 How to Run the Project
+
+### Option A: Run Jupyter Notebooks (Recommended)
+
+```bash
+# Launch Jupyter from the project root
 jupyter notebook
 ```
-⚠️  It is critical to launch from INSIDE this folder, not from Downloads or Desktop.
 
-### Step 3 — Run notebooks IN ORDER
+Then open and run these notebooks **IN ORDER**:
 
-| Order | Notebook | Folder | What it does |
-|-------|----------|--------|--------------|
-| 1st | data_cleaning.ipynb | 2_Data_Cleaning/ | Cleans data, engineers 43 features |
-| 2nd | exploratory_analysis.ipynb | 3_EDA/ | Generates 8 visualizations |
-| 3rd | modeling.ipynb | 4_Modeling/ | Trains 5 models, saves best |
+| # | Notebook | Folder | Purpose |
+|---|----------|--------|---------|
+| 1 | `data_cleaning.ipynb` | `2_Data_Cleaning/` | Load raw data → engineer features → create train/val/test splits |
+| 2 | `exploratory_analysis.ipynb` | `3_EDA/` | Analyze patterns → generate 15 visualizations → document insights |
+| 3 | `modeling.ipynb` | `4_Modeling/` | Train 5 models → evaluate performance → save best model |
 
-For each notebook: **Kernel → Restart & Clear Output**, then run cells top to bottom with Shift+Enter.
+**For each notebook:**
+1. Click **Kernel → Restart & Clear Output**
+2. Run all cells top-to-bottom with **Shift+Enter**
+3. Monitor output and plots
+
+### Option B: Run Python Scripts
+
+```bash
+# Run data cleaning
+python 2_Data_Cleaning/data_cleaning.py
+
+# Run EDA
+python 3_EDA/eda_analysis.py
+
+# Run modeling
+python 4_Modeling/modeling.py
+```
 
 ---
 
-## File Structure
+## 📊 Project Structure
 
 ```
 DataScience_Final_GroupX_ThetaLambda/
